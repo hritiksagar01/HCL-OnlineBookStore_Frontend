@@ -1,0 +1,73 @@
+<div class="page-header">
+  <h2 class="page-title"><mat-icon>auto_stories</mat-icon> Manage Books</h2>
+  <div class="header-actions">
+    <a mat-stroked-button routerLink="/admin">
+      <mat-icon>arrow_back</mat-icon> Dashboard
+    </a>
+    <a mat-raised-button color="primary" routerLink="/admin/books/new">
+      <mat-icon>add_circle</mat-icon> Add New Book
+    </a>
+  </div>
+</div>
+
+@if (message) {
+  <div class="message-banner" [class.success]="messageType === 'success'" [class.error]="messageType === 'danger'">
+    <mat-icon>{{ messageType === 'success' ? 'check_circle' : 'error' }}</mat-icon>
+    {{ message }}
+    <button mat-icon-button (click)="message = ''"><mat-icon>close</mat-icon></button>
+  </div>
+}
+
+@if (loading) {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+} @else if (books.length === 0) {
+  <div class="empty-state">
+    <mat-icon class="empty-icon">inbox</mat-icon>
+    <p>No books in the catalog yet.</p>
+    <a mat-raised-button color="primary" routerLink="/admin/books/new">Add Your First Book</a>
+  </div>
+} @else {
+  <mat-card appearance="outlined" class="table-card">
+    <div class="table-container">
+      <div class="table-header-row">
+        <span class="col-id">ID</span>
+        <span class="col-cover">Cover</span>
+        <span class="col-title">Title</span>
+        <span class="col-author">Author</span>
+        <span class="col-category">Category</span>
+        <span class="col-price">Price</span>
+        <span class="col-stock">Stock</span>
+        <span class="col-actions">Actions</span>
+      </div>
+      @for (book of books; track book.id) {
+        <div class="table-data-row">
+          <span class="col-id">{{ book.id }}</span>
+          <span class="col-cover">
+            <img [src]="book.coverImageUrl || 'https://via.placeholder.com/50x65?text=N/A'" [alt]="book.title" class="cover-thumb" />
+          </span>
+          <span class="col-title fw-bold">{{ book.title }}</span>
+          <span class="col-author">{{ book.author }}</span>
+          <span class="col-category">
+            <mat-chip-set><mat-chip>{{ book.category }}</mat-chip></mat-chip-set>
+          </span>
+          <span class="col-price">${{ book.price.toFixed(2) }}</span>
+          <span class="col-stock">
+            <mat-chip-set>
+              <mat-chip [class]="book.stock > 0 ? 'stock-ok' : 'stock-out'" highlighted>{{ book.stock }}</mat-chip>
+            </mat-chip-set>
+          </span>
+          <span class="col-actions">
+            <a mat-icon-button color="primary" [routerLink]="['/admin/books/edit', book.id]" title="Edit">
+              <mat-icon>edit</mat-icon>
+            </a>
+            <button mat-icon-button color="warn" (click)="deleteBook(book)" title="Delete">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </span>
+        </div>
+      }
+    </div>
+  </mat-card>
+}

@@ -1,0 +1,63 @@
+<div class="page-header">
+  <h2 class="page-title"><mat-icon>rate_review</mat-icon> Manage Reviews</h2>
+  <a mat-stroked-button routerLink="/admin">
+    <mat-icon>arrow_back</mat-icon> Dashboard
+  </a>
+</div>
+
+@if (message) {
+  <div class="message-banner" [class.success]="messageType === 'success'" [class.error]="messageType === 'danger'">
+    <mat-icon>{{ messageType === 'success' ? 'check_circle' : 'error' }}</mat-icon>
+    {{ message }}
+    <button mat-icon-button (click)="message = ''"><mat-icon>close</mat-icon></button>
+  </div>
+}
+
+@if (loading) {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+} @else if (reviews.length === 0) {
+  <div class="empty-state">
+    <mat-icon class="empty-icon">forum</mat-icon>
+    <p>No reviews to manage.</p>
+  </div>
+} @else {
+  <p class="results-count">{{ reviews.length }} review(s) total</p>
+
+  <mat-card appearance="outlined" class="table-card">
+    <div class="table-container">
+      <div class="table-header-row">
+        <span class="col-id">ID</span>
+        <span class="col-user">User</span>
+        <span class="col-book">Book ID</span>
+        <span class="col-rating">Rating</span>
+        <span class="col-comment">Comment</span>
+        <span class="col-date">Date</span>
+        <span class="col-actions">Actions</span>
+      </div>
+      @for (review of reviews; track review.id) {
+        <div class="table-data-row">
+          <span class="col-id">{{ review.id }}</span>
+          <span class="col-user"><strong>{{ review.username }}</strong></span>
+          <span class="col-book">{{ review.bookId }}</span>
+          <span class="col-rating">
+            @for (star of getStarArray(review.rating); track $index) {
+              <mat-icon class="star filled">star</mat-icon>
+            }
+            @for (star of getEmptyStarArray(review.rating); track $index) {
+              <mat-icon class="star empty">star_border</mat-icon>
+            }
+          </span>
+          <span class="col-comment">{{ review.comment }}</span>
+          <span class="col-date">{{ review.createdAt | date: 'shortDate' }}</span>
+          <span class="col-actions">
+            <button mat-icon-button color="warn" (click)="deleteReview(review)" title="Delete">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </span>
+        </div>
+      }
+    </div>
+  </mat-card>
+}

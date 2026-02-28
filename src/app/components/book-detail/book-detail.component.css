@@ -1,0 +1,260 @@
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 64px 0;
+}
+
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+}
+
+.crumb-link {
+  color: #3f51b5;
+  text-decoration: none;
+}
+
+.crumb-link:hover {
+  text-decoration: underline;
+}
+
+.crumb-sep {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: #999;
+}
+
+.crumb-current {
+  color: #666;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.book-image {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.book-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #222;
+}
+
+.book-author {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.chips-row {
+  margin-bottom: 16px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.star.filled {
+  color: #ffc107;
+}
+
+.star.empty {
+  color: #ddd;
+}
+
+.small-star {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.rating-text {
+  margin-left: 8px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.book-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #3f51b5;
+  margin-bottom: 16px;
+}
+
+.book-description {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.qty-value {
+  padding: 0 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  min-width: 48px;
+  text-align: center;
+}
+
+.add-cart-btn {
+  padding: 8px 24px;
+  border-radius: 24px !important;
+}
+
+.success-banner {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.error-banner {
+  background: #fdecea;
+  color: #d32f2f;
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.section-divider {
+  margin: 40px 0;
+}
+
+.reviews-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.no-reviews {
+  color: #999;
+}
+
+.review-card {
+  margin-bottom: 16px;
+  border-radius: 12px !important;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.reviewer-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.reviewer-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.review-stars {
+  margin-top: 4px;
+}
+
+.review-date {
+  color: #999;
+  font-size: 0.85rem;
+}
+
+.review-comment {
+  margin-top: 12px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.review-form-card {
+  border-radius: 16px !important;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.inline-spinner {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.login-prompt {
+  border-radius: 16px !important;
+}
+
+.prompt-content {
+  text-align: center;
+  padding: 24px;
+}
+
+.prompt-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .book-image {
+    max-width: 300px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .reviews-layout {
+    grid-template-columns: 1fr;
+  }
+}

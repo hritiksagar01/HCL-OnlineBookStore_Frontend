@@ -1,0 +1,126 @@
+.hero-section {
+  background: linear-gradient(135deg, #3f51b5 0%, #7c4dff 50%, #e040fb 100%);
+  border-radius: 0 0 32px 32px;
+  padding: 64px 24px;
+  margin: -32px -24px 32px;
+  text-align: center;
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 16px 0 8px;
+  letter-spacing: -0.5px;
+}
+
+.hero-content p {
+  font-size: 1.15rem;
+  opacity: 0.9;
+  margin-bottom: 24px;
+}
+
+.hero-icon {
+  font-size: 56px;
+  width: 56px;
+  height: 56px;
+  opacity: 0.9;
+}
+
+.hero-btn {
+  font-size: 1rem;
+  padding: 8px 32px;
+  border-radius: 24px !important;
+}
+
+.featured-section {
+  margin-top: 16px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #333;
+}
+
+.section-title mat-icon {
+  color: #ffc107;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.book-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12) !important;
+}
+
+.book-cover {
+  height: 260px;
+  object-fit: cover;
+}
+
+.book-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 8px 0 4px;
+  line-height: 1.3;
+}
+
+.book-author {
+  color: #666;
+  font-size: 0.875rem;
+  margin-bottom: 8px;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px 16px !important;
+}
+
+.book-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #3f51b5;
+}
+
+.view-all {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 0;
+  gap: 16px;
+  color: #666;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 64px 0;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+}

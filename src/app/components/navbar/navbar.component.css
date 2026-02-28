@@ -1,0 +1,45 @@
+.navbar-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.brand-text {
+  font-weight: 700;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.nav-label {
+  margin-left: 4px;
+}
+
+.active-link {
+  background: rgba(255,255,255,0.15);
+  border-radius: 8px;
+}
+
+.register-btn {
+  margin-left: 8px;
+  border-radius: 20px !important;
+}
+
+@media (max-width: 768px) {
+  .nav-label {
+    display: none;
+  }
+}

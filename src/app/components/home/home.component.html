@@ -1,0 +1,65 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-content">
+    <mat-icon class="hero-icon">menu_book</mat-icon>
+    <h1>Welcome to Online Bookstore</h1>
+    <p>Discover your next favorite book from our curated collection</p>
+    <a mat-raised-button color="accent" routerLink="/books" class="hero-btn">
+      <mat-icon>search</mat-icon>
+      Browse All Books
+    </a>
+  </div>
+</section>
+
+<!-- Featured Books -->
+<section class="featured-section">
+  <h2 class="section-title">
+    <mat-icon>star</mat-icon>
+    Featured Books
+  </h2>
+
+  @if (loading) {
+    <div class="loading-container">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Loading books...</p>
+    </div>
+  } @else if (featuredBooks.length === 0) {
+    <div class="empty-state">
+      <mat-icon class="empty-icon">inbox</mat-icon>
+      <p>No books available yet.</p>
+    </div>
+  } @else {
+    <div class="books-grid">
+      @for (book of featuredBooks; track book.id) {
+        <mat-card class="book-card" appearance="outlined">
+          <img
+            mat-card-image
+            [src]="book.coverImageUrl || 'https://via.placeholder.com/300x400?text=No+Cover'"
+            class="book-cover"
+            [alt]="book.title"
+          />
+          <mat-card-content>
+            <h3 class="book-title">{{ book.title }}</h3>
+            <p class="book-author">by {{ book.author }}</p>
+            <mat-chip-set>
+              <mat-chip>{{ book.category }}</mat-chip>
+            </mat-chip-set>
+          </mat-card-content>
+          <mat-card-actions class="card-actions">
+            <span class="book-price">${{ book.price.toFixed(2) }}</span>
+            <a mat-stroked-button color="primary" [routerLink]="['/books', book.id]">
+              View Details
+            </a>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+
+    <div class="view-all">
+      <a mat-raised-button color="primary" routerLink="/books">
+        View All Books
+        <mat-icon>arrow_forward</mat-icon>
+      </a>
+    </div>
+  }
+</section>

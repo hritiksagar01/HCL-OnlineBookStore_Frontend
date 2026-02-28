@@ -1,0 +1,72 @@
+<mat-toolbar color="primary" class="navbar-toolbar">
+  <a routerLink="/" class="brand-link">
+    <mat-icon>menu_book</mat-icon>
+    <span class="brand-text">Bookstore</span>
+  </a>
+
+  <span class="spacer"></span>
+
+  <a mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+    <mat-icon>home</mat-icon>
+    <span class="nav-label">Home</span>
+  </a>
+
+  <a mat-button routerLink="/books" routerLinkActive="active-link">
+    <mat-icon>library_books</mat-icon>
+    <span class="nav-label">Browse</span>
+  </a>
+
+  @if (isAdmin) {
+    <button mat-button [matMenuTriggerFor]="adminMenu">
+      <mat-icon>admin_panel_settings</mat-icon>
+      <span class="nav-label">Admin</span>
+      <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+    <mat-menu #adminMenu="matMenu">
+      <a mat-menu-item routerLink="/admin">
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </a>
+      <a mat-menu-item routerLink="/admin/books">
+        <mat-icon>auto_stories</mat-icon>
+        <span>Manage Books</span>
+      </a>
+      <a mat-menu-item routerLink="/admin/reviews">
+        <mat-icon>rate_review</mat-icon>
+        <span>Manage Reviews</span>
+      </a>
+    </mat-menu>
+  }
+
+  @if (isLoggedIn) {
+    <a mat-icon-button routerLink="/cart" routerLinkActive="active-link"
+       [matBadge]="cartCount > 0 ? cartCount : null" matBadgeColor="warn" matBadgeSize="small">
+      <mat-icon>shopping_cart</mat-icon>
+    </a>
+
+    <a mat-button routerLink="/orders" routerLinkActive="active-link">
+      <mat-icon>receipt_long</mat-icon>
+      <span class="nav-label">Orders</span>
+    </a>
+
+    <button mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+      <span class="nav-label">{{ currentUser?.username }}</span>
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  } @else {
+    <a mat-button routerLink="/login" routerLinkActive="active-link">
+      <mat-icon>login</mat-icon>
+      <span class="nav-label">Login</span>
+    </a>
+    <a mat-flat-button color="accent" routerLink="/register" routerLinkActive="active-link" class="register-btn">
+      <mat-icon>person_add</mat-icon>
+      <span>Register</span>
+    </a>
+  }
+</mat-toolbar>

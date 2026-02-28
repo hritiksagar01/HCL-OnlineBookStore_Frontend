@@ -1,0 +1,199 @@
+@if (loading) {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+} @else if (book) {
+  <!-- Breadcrumb -->
+  <div class="breadcrumb-nav">
+    <a routerLink="/" class="crumb-link">Home</a>
+    <mat-icon class="crumb-sep">chevron_right</mat-icon>
+    <a routerLink="/books" class="crumb-link">Books</a>
+    <mat-icon class="crumb-sep">chevron_right</mat-icon>
+    <span class="crumb-current">{{ book.title }}</span>
+  </div>
+
+  <div class="detail-layout">
+    <!-- Book Image -->
+    <div class="image-section">
+      <img
+        [src]="book.coverImageUrl || 'https://via.placeholder.com/400x550?text=No+Cover'"
+        class="book-image"
+        [alt]="book.title"
+      />
+    </div>
+
+    <!-- Book Details -->
+    <div class="info-section">
+      <h1 class="book-title">{{ book.title }}</h1>
+      <p class="book-author">by {{ book.author }}</p>
+
+      <div class="chips-row">
+        <mat-chip-set>
+          <mat-chip>{{ book.category }}</mat-chip>
+          @if (book.stock > 0) {
+            <mat-chip class="stock-chip in-stock" highlighted>
+              <mat-icon matChipAvatar>check_circle</mat-icon>
+              In Stock ({{ book.stock }})
+            </mat-chip>
+          } @else {
+            <mat-chip class="stock-chip out-stock" highlighted>
+              <mat-icon matChipAvatar>cancel</mat-icon>
+              Out of Stock
+            </mat-chip>
+          }
+        </mat-chip-set>
+      </div>
+
+      @if (reviews.length > 0) {
+        <div class="rating-row">
+          @for (star of getStarArray(roundedAvgRating); track $index) {
+            <mat-icon class="star filled">star</mat-icon>
+          }
+          @for (star of getEmptyStarArray(roundedAvgRating); track $index) {
+            <mat-icon class="star empty">star_border</mat-icon>
+          }
+          <span class="rating-text">({{ averageRating }} / 5 - {{ reviews.length }} reviews)</span>
+        </div>
+      }
+
+      <div class="book-price">${{ book.price.toFixed(2) }}</div>
+
+      <p class="book-description">{{ book.description }}</p>
+
+      <!-- Add to Cart -->
+      @if (book.stock > 0) {
+        <div class="cart-controls">
+          <div class="qty-control">
+            <button mat-icon-button (click)="quantity > 1 ? quantity = quantity - 1 : null">
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span class="qty-value">{{ quantity }}</span>
+            <button mat-icon-button (click)="quantity < book.stock ? quantity = quantity + 1 : null">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+          <button mat-raised-button color="primary" class="add-cart-btn" (click)="addToCart()" [disabled]="addingToCart">
+            @if (addingToCart) {
+              <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
+              Adding...
+            } @else {
+              <ng-container>
+                <mat-icon>add_shopping_cart</mat-icon>
+                Add to Cart
+              </ng-container>
+            }
+          </button>
+        </div>
+      }
+
+      @if (cartMessage) {
+        <div class="success-banner">
+          <mat-icon>check_circle</mat-icon>
+          {{ cartMessage }}
+        </div>
+      }
+    </div>
+  </div>
+
+  <mat-divider class="section-divider"></mat-divider>
+
+  <!-- Reviews Section -->
+  <div class="reviews-layout">
+    <div class="reviews-list">
+      <h3 class="section-title">
+        <mat-icon>rate_review</mat-icon>
+        Reviews ({{ reviews.length }})
+      </h3>
+
+      @if (reviews.length === 0) {
+        <p class="no-reviews">No reviews yet. Be the first to review this book!</p>
+      } @else {
+        @for (review of reviews; track review.id) {
+          <mat-card class="review-card" appearance="outlined">
+            <mat-card-content>
+              <div class="review-header">
+                <div>
+                  <strong class="reviewer-name">
+                    <mat-icon class="reviewer-icon">person</mat-icon>
+                    {{ review.username }}
+                  </strong>
+                  <div class="review-stars">
+                    @for (star of getStarArray(review.rating); track $index) {
+                      <mat-icon class="star filled small-star">star</mat-icon>
+                    }
+                    @for (star of getEmptyStarArray(review.rating); track $index) {
+                      <mat-icon class="star empty small-star">star_border</mat-icon>
+                    }
+                  </div>
+                </div>
+                <span class="review-date">{{ review.createdAt | date: 'mediumDate' }}</span>
+              </div>
+              <p class="review-comment">{{ review.comment }}</p>
+            </mat-card-content>
+          </mat-card>
+        }
+      }
+    </div>
+
+    <!-- Review Form -->
+    <div class="review-form-section">
+      @if (authService.isLoggedIn()) {
+        <mat-card class="review-form-card">
+          <mat-card-header>
+            <mat-card-title>Write a Review</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            @if (reviewError) {
+              <div class="error-banner">
+                <mat-icon>error</mat-icon> {{ reviewError }}
+              </div>
+            }
+            @if (reviewSuccess) {
+              <div class="success-banner">
+                <mat-icon>check_circle</mat-icon> {{ reviewSuccess }}
+              </div>
+            }
+
+            <form (ngSubmit)="submitReview()" #reviewForm="ngForm">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Rating</mat-label>
+                <mat-select name="rating" [(ngModel)]="newReview.rating" required>
+                  <mat-option [value]="5">5 - Excellent</mat-option>
+                  <mat-option [value]="4">4 - Very Good</mat-option>
+                  <mat-option [value]="3">3 - Good</mat-option>
+                  <mat-option [value]="2">2 - Fair</mat-option>
+                  <mat-option [value]="1">1 - Poor</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Comment</mat-label>
+                <textarea matInput name="comment" [(ngModel)]="newReview.comment" required rows="4" placeholder="Share your thoughts..."></textarea>
+              </mat-form-field>
+
+              <button mat-raised-button color="primary" class="full-width" type="submit" [disabled]="reviewForm.invalid || submittingReview">
+                @if (submittingReview) {
+                  <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
+                  Submitting...
+                } @else {
+                  <ng-container>
+                    <mat-icon>send</mat-icon>
+                    Submit Review
+                  </ng-container>
+                }
+              </button>
+            </form>
+          </mat-card-content>
+        </mat-card>
+      } @else {
+        <mat-card class="login-prompt" appearance="outlined">
+          <mat-card-content class="prompt-content">
+            <mat-icon class="prompt-icon">rate_review</mat-icon>
+            <p>Please login to write a review</p>
+            <a mat-stroked-button color="primary" routerLink="/login">Login</a>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </div>
+}

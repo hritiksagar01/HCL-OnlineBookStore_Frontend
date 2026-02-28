@@ -1,0 +1,61 @@
+<h2 class="page-title"><mat-icon>receipt_long</mat-icon> My Orders</h2>
+
+@if (loading) {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+} @else if (orders.length === 0) {
+  <div class="empty-state">
+    <mat-icon class="empty-icon">shopping_bag</mat-icon>
+    <h3>No orders yet</h3>
+    <p>Your order history will appear here after your first purchase.</p>
+    <a mat-raised-button color="primary" routerLink="/books">
+      <mat-icon>library_books</mat-icon> Browse Books
+    </a>
+  </div>
+} @else {
+  <mat-accordion multi>
+    @for (order of orders; track order.id; let i = $index) {
+      <mat-expansion-panel [expanded]="i === 0" class="order-panel">
+        <mat-expansion-panel-header>
+          <mat-panel-title class="panel-title">
+            <strong>Order #{{ order.id }}</strong>
+            <mat-chip-set>
+              <mat-chip [class]="order.status === 'Completed' ? 'status-completed' : 'status-pending'" highlighted>
+                {{ order.status }}
+              </mat-chip>
+            </mat-chip-set>
+          </mat-panel-title>
+          <mat-panel-description class="panel-desc">
+            <span>{{ order.orderDate | date: 'mediumDate' }}</span>
+            <strong class="order-total">${{ order.totalAmount.toFixed(2) }}</strong>
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+
+        <div class="order-items-table">
+          <div class="table-header">
+            <span class="col-book">Book</span>
+            <span class="col-qty">Quantity</span>
+            <span class="col-price">Price</span>
+            <span class="col-subtotal">Subtotal</span>
+          </div>
+          @for (item of order.items; track item.id) {
+            <div class="table-row">
+              <span class="col-book">
+                <a [routerLink]="['/books', item.bookId]" class="book-link">{{ item.bookTitle }}</a>
+              </span>
+              <span class="col-qty">{{ item.quantity }}</span>
+              <span class="col-price">${{ item.price.toFixed(2) }}</span>
+              <span class="col-subtotal">${{ (item.price * item.quantity).toFixed(2) }}</span>
+            </div>
+          }
+          <mat-divider></mat-divider>
+          <div class="table-footer">
+            <span>Total:</span>
+            <strong class="footer-total">${{ order.totalAmount.toFixed(2) }}</strong>
+          </div>
+        </div>
+      </mat-expansion-panel>
+    }
+  </mat-accordion>
+}

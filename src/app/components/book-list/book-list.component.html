@@ -1,0 +1,83 @@
+<div class="page-header">
+  <h2 class="page-title">
+    <mat-icon>library_books</mat-icon>
+    Browse Books
+  </h2>
+
+  <!-- Filters -->
+  <div class="filters-row">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search books...</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [(ngModel)]="searchTerm" (keyup.enter)="onSearch()" placeholder="Search by title or author..." />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="category-field">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="selectedCategory" (selectionChange)="onCategoryChange()">
+        <mat-option value="">All Categories</mat-option>
+        @for (cat of categories; track cat) {
+          <mat-option [value]="cat">{{ cat }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="onSearch()" class="search-btn">
+      <mat-icon>search</mat-icon> Search
+    </button>
+
+    @if (selectedCategory || searchTerm) {
+      <button mat-stroked-button (click)="clearFilters()">
+        <mat-icon>clear</mat-icon> Clear
+      </button>
+    }
+  </div>
+</div>
+
+@if (loading) {
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Loading books...</p>
+  </div>
+} @else if (books.length === 0) {
+  <div class="empty-state">
+    <mat-icon class="empty-icon">search_off</mat-icon>
+    <h3>No books found</h3>
+    <p>No books matching your criteria.</p>
+    <button mat-raised-button color="primary" (click)="clearFilters()">Show All Books</button>
+  </div>
+} @else {
+  <p class="results-count">{{ books.length }} book(s) found</p>
+  <div class="books-grid">
+    @for (book of books; track book.id) {
+      <mat-card class="book-card" appearance="outlined">
+        <img
+          mat-card-image
+          [src]="book.coverImageUrl || 'https://via.placeholder.com/300x400?text=No+Cover'"
+          class="book-cover"
+          [alt]="book.title"
+        />
+        <mat-card-content>
+          <h3 class="book-title">{{ book.title }}</h3>
+          <p class="book-author">by {{ book.author }}</p>
+          <mat-chip-set>
+            <mat-chip>{{ book.category }}</mat-chip>
+          </mat-chip-set>
+          <div class="stock-status">
+            @if (book.stock > 0) {
+              <span class="in-stock"><mat-icon class="stock-icon">check_circle</mat-icon> In Stock ({{ book.stock }})</span>
+            } @else {
+              <span class="out-of-stock"><mat-icon class="stock-icon">cancel</mat-icon> Out of Stock</span>
+            }
+          </div>
+        </mat-card-content>
+        <mat-card-actions class="card-actions">
+          <span class="book-price">${{ book.price.toFixed(2) }}</span>
+          <a mat-stroked-button color="primary" [routerLink]="['/books', book.id]">
+            View Details
+          </a>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+}

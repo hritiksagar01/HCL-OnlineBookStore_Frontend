@@ -1,0 +1,62 @@
+<div class="register-container">
+  <mat-card class="register-card">
+    <mat-card-header>
+      <mat-card-title class="card-title">
+        <mat-icon>person_add</mat-icon>
+        Register
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (errorMessage) {
+        <div class="error-banner">
+          <mat-icon>error_outline</mat-icon>
+          {{ errorMessage }}
+          <button mat-icon-button (click)="errorMessage = ''" class="close-btn">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      }
+
+      <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput name="username" [(ngModel)]="registerDto.username" required minlength="3" placeholder="Choose a username" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput type="email" name="email" [(ngModel)]="registerDto.email" required email placeholder="Enter your email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput type="password" name="password" [(ngModel)]="registerDto.password" required minlength="6" placeholder="Create a password" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirm Password</mat-label>
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <input matInput type="password" name="confirmPassword" [(ngModel)]="registerDto.confirmPassword" required placeholder="Confirm your password" />
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" class="full-width submit-btn" type="submit" [disabled]="registerForm.invalid || loading">
+          @if (loading) {
+            <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
+            Registering...
+          } @else {
+            Register
+          }
+        </button>
+      </form>
+
+      <p class="switch-text">
+        Already have an account?
+        <a routerLink="/login" class="link">Login here</a>
+      </p>
+    </mat-card-content>
+  </mat-card>
+</div>

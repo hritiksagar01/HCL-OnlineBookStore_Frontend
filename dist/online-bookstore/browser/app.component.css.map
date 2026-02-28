@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;027cb3ade9977b112b7a444bc5394ba7bc795de9220e2f4b1e3b938008cd8507;D:/Coding/HCL TRAINING/External/online-bookstore/src/app/app.component.ts"],
+  "sourcesContent": ["\n    :host {\n      display: block;\n    }\n    .app-layout {\n      display: flex;\n      flex-direction: column;\n      min-height: 100vh;\n    }\n    .app-content {\n      flex: 1;\n      padding: 32px 0 48px;\n      background: #f5f5f5;\n    }\n    .content-container {\n      max-width: 1200px;\n      margin: 0 auto;\n      padding: 0 24px;\n    }\n    .app-footer {\n      background: #1a1a2e;\n      color: rgba(255,255,255,0.7);\n      padding: 20px 24px;\n      text-align: center;\n      font-size: 14px;\n    }\n  "],
+  "mappings": ";AACI;AACE,WAAS;AACX;AACA,CAAC;AACC,WAAS;AACT,kBAAgB;AAChB,cAAY;AACd;AACA,CAAC;AACC,QAAM;AACN,WAAS,KAAK,EAAE;AAChB,cAAY;AACd;AACA,CAAC;AACC,aAAW;AACX,UAAQ,EAAE;AACV,WAAS,EAAE;AACb;AACA,CAAC;AACC,cAAY;AACZ,SAAO,KAAK,GAAG,EAAC,GAAG,EAAC,GAAG,EAAC;AACxB,WAAS,KAAK;AACd,cAAY;AACZ,aAAW;AACb;",
+  "names": []
+}

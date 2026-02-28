@@ -1,0 +1,25 @@
+<h2 class="page-title"><mat-icon>admin_panel_settings</mat-icon> Admin Dashboard</h2>
+
+<div class="dashboard-grid">
+  <mat-card class="dashboard-card" appearance="outlined">
+    <mat-card-content class="card-inner">
+      <mat-icon class="card-icon books-icon">auto_stories</mat-icon>
+      <h3>Manage Books</h3>
+      <p>Add, edit, or remove books from the store catalog.</p>
+      <a mat-raised-button color="primary" routerLink="/admin/books">
+        <mat-icon>arrow_forward</mat-icon> Go to Books
+      </a>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="dashboard-card" appearance="outlined">
+    <mat-card-content class="card-inner">
+      <mat-icon class="card-icon reviews-icon">rate_review</mat-icon>
+      <h3>Manage Reviews</h3>
+      <p>View and moderate user reviews across all books.</p>
+      <a mat-raised-button color="accent" routerLink="/admin/reviews">
+        <mat-icon>arrow_forward</mat-icon> Go to Reviews
+      </a>
+    </mat-card-content>
+  </mat-card>
+</div>

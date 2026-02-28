@@ -1,0 +1,92 @@
+<div class="form-container">
+  <div class="page-header">
+    <h2 class="page-title">
+      <mat-icon>{{ isEditMode ? 'edit' : 'add_circle' }}</mat-icon>
+      {{ isEditMode ? 'Edit Book' : 'Add New Book' }}
+    </h2>
+    <a mat-stroked-button routerLink="/admin/books">
+      <mat-icon>arrow_back</mat-icon> Back to Books
+    </a>
+  </div>
+
+  @if (loading) {
+    <div class="loading-container">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+  } @else {
+    @if (errorMessage) {
+      <div class="error-banner">
+        <mat-icon>error</mat-icon> {{ errorMessage }}
+        <button mat-icon-button (click)="errorMessage = ''"><mat-icon>close</mat-icon></button>
+      </div>
+    }
+
+    <mat-card class="form-card" appearance="outlined">
+      <mat-card-content>
+        <form (ngSubmit)="onSubmit()" #bookForm="ngForm">
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="flex-field">
+              <mat-label>Title</mat-label>
+              <input matInput name="title" [(ngModel)]="bookDto.title" required placeholder="Enter book title" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="flex-field">
+              <mat-label>Author</mat-label>
+              <input matInput name="author" [(ngModel)]="bookDto.author" required placeholder="Enter author name" />
+            </mat-form-field>
+          </div>
+
+          <div class="form-row form-row-3">
+            <mat-form-field appearance="outline" class="flex-field">
+              <mat-label>Price ($)</mat-label>
+              <input matInput type="number" name="price" [(ngModel)]="bookDto.price" required min="0" step="0.01" placeholder="0.00" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="flex-field">
+              <mat-label>Category</mat-label>
+              <input matInput name="category" [(ngModel)]="bookDto.category" required placeholder="e.g., Fiction, Sci-Fi" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="flex-field">
+              <mat-label>Stock</mat-label>
+              <input matInput type="number" name="stock" [(ngModel)]="bookDto.stock" required min="0" placeholder="0" />
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Cover Image URL</mat-label>
+            <mat-icon matPrefix>image</mat-icon>
+            <input matInput name="coverImageUrl" [(ngModel)]="bookDto.coverImageUrl" placeholder="https://example.com/cover.jpg" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput name="description" [(ngModel)]="bookDto.description" required rows="5" placeholder="Enter book description..."></textarea>
+          </mat-form-field>
+
+          @if (bookDto.coverImageUrl) {
+            <div class="cover-preview">
+              <p>Cover Preview:</p>
+              <img [src]="bookDto.coverImageUrl" class="preview-image" alt="Cover preview" />
+            </div>
+          }
+
+          <div class="form-actions">
+            <button mat-raised-button color="primary" type="submit" [disabled]="bookForm.invalid || saving">
+              @if (saving) {
+                <mat-spinner diameter="20" class="inline-spinner"></mat-spinner>
+                Saving...
+              } @else {
+                <ng-container>
+                  <mat-icon>check_circle</mat-icon>
+                  {{ isEditMode ? 'Update Book' : 'Create Book' }}
+                </ng-container>
+              }
+            </button>
+            <a mat-stroked-button routerLink="/admin/books">Cancel</a>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

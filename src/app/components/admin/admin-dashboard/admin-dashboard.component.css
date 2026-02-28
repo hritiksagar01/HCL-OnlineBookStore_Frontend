@@ -1,0 +1,55 @@
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #333;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.dashboard-card {
+  border-radius: 16px !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.1) !important;
+}
+
+.card-inner {
+  text-align: center;
+  padding: 48px 32px !important;
+}
+
+.card-icon {
+  font-size: 56px;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 16px;
+}
+
+.books-icon {
+  color: #3f51b5;
+}
+
+.reviews-icon {
+  color: #ff9800;
+}
+
+.card-inner h3 {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.card-inner p {
+  color: #666;
+  margin-bottom: 24px;
+}
